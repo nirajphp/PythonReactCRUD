@@ -1,20 +1,19 @@
-from rest_framework.decorators import api_view
-from rest_framework.response import Response
-from .models import ProductTable
-from .serializers import ProductSerializer
+from rest_framework import viewsets
+from .models import CustomerTable, ProductTable, QuotationTable, QuotationDetailTable
+from .serializers import CustomerSerializer, ProductSerializer, QuotationSerializer, QuotationDetailSerializer
 
-@api_view(['GET'])
-def get_products(request):
-    # Equivalent to CodeIgniter's: $this->db->get('products_table')->result();
-    products = ProductTable.objects.all()
-    
-    # Pass the data into our serializer transformer
-    serializer = ProductSerializer(products, many=True)
-    
-    # Return the clean JSON structure
-    return Response(serializer.data)
+class CustomerViewSet(viewsets.ModelViewSet):
+    queryset = CustomerTable.objects.all().order_by('-id')
+    serializer_class = CustomerSerializer
 
-@api_view(['GET'])    
-def api_root(request):
-    return Response({"message": "Welcome to the Quotation System API!"})
+class ProductViewSet(viewsets.ModelViewSet):
+    queryset = ProductTable.objects.all().order_by('-id')
+    serializer_class = ProductSerializer
 
+class QuotationViewSet(viewsets.ModelViewSet):
+    queryset = QuotationTable.objects.all().order_by('-id')
+    serializer_class = QuotationSerializer
+
+class QuotationDetailViewSet(viewsets.ModelViewSet):
+    queryset = QuotationDetailTable.objects.all().order_by('-id')
+    serializer_class = QuotationDetailSerializer
